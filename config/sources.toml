@@ -666,6 +666,19 @@ feeds = ["https://www.pharmazeutische-zeitung.de/fileadmin/rss/pz_online_rss.php
 fetch_pages = false
 added = 2026-10-25
 
+# source review 2026-12-02: 12 economic items in the last 7 days
+[[outlet]]
+id = "wein_und_markt"
+name = "WEIN+MARKT"
+homepage = "https://www.wein-und-markt.de"
+outlet_type = "trade_press"
+owner_group = "Fachverlag Dr. Fraund GmbH"
+sector = "Wholesale"
+paywall_model = "mixed"
+feeds = ["https://www.wein-und-markt.de/?redid=81919&layout=rss&section=61"]
+fetch_pages = true
+added = 2026-12-02
+
 # =============================================================================
 # Press-release sources
 # =============================================================================
@@ -804,6 +817,8 @@ jurisdiction = "DE"
 feeds = ["https://www.press.bmwgroup.com/deutschland/rss"]
 fetch_pages = true
 added = 2026-10-25
+removed = 2026-12-02
+removed_reason = "broken since 2026-10-27: not a valid feed: SAXParseException('not well-formed (invalid token)')"
 
 # feeds: 960 h; English press releases
 [[press_source]]
@@ -935,6 +950,28 @@ jurisdiction = "INT"
 feeds = ["https://nvidianews.nvidia.com/releases.xml", "https://nvidianews.nvidia.com/rss.xml"]
 fetch_pages = true
 added = 2026-11-01
+
+# source review 2026-12-02: 10 items in the last 60 days; robots.txt crawl-delay 30 s
+[[press_source]]
+id = "destatis"
+name = "Statistisches Bundesamt"
+homepage = "https://www.destatis.de/"
+actor_type = "statistical_office"
+jurisdiction = "DE"
+feeds = ["https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml"]
+fetch_pages = false
+added = 2026-12-02
+
+# source review 2026-12-02: 20 items in the last 60 days
+[[press_source]]
+id = "arbeitgeber"
+name = "Bundesvereinigung der Deutschen Arbeitgeberverbände"
+homepage = "https://arbeitgeber.de"
+actor_type = "business_association"
+jurisdiction = "DE"
+feeds = ["https://arbeitgeber.de/feed/", "https://arbeitgeber.de/feed/"]
+fetch_pages = true
+added = 2026-12-02
 
 # Candidates that were checked and not admitted.
 
@@ -1195,17 +1232,6 @@ actor_type = "federal_ministry"
 jurisdiction = "DE"
 status = "no_feed"
 reason = "no readable feed found"
-checked = 2026-10-25
-
-[[excluded]]
-id = "destatis"
-name = "Statistisches Bundesamt"
-homepage = "https://www.destatis.de/"
-kind = "press_source"
-actor_type = "statistical_office"
-jurisdiction = "DE"
-status = "no_feed"
-reason = "the overview page of the feeds links no readable feed"
 checked = 2026-10-25
 
 [[excluded]]
@@ -1631,3 +1657,77 @@ feeds = ["https://www.dasinvestment.com/rss/immobilien/"]
 status = "no_feed"
 reason = "no readable feed found"
 checked = 2026-11-01
+
+[[excluded]]
+id = "deutsche_bank_press"
+name = "Deutsche Bank"
+homepage = "https://www.db.com/news"
+kind = "press_source"
+actor_type = "company"
+company_id = "deutsche_bank"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "tesla_press"
+name = "Tesla"
+homepage = "https://www.tesla.com"
+kind = "press_source"
+actor_type = "company"
+company_id = "tesla"
+jurisdiction = "INT"
+status = "blocked"
+reason = "homepage blocked (HTTP 403)"
+checked = 2026-12-02
+
+[[excluded]]
+id = "basf_press"
+name = "BASF"
+homepage = "https://www.basf.com/global/en/media.html"
+kind = "press_source"
+actor_type = "company"
+company_id = "basf"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "deutsche_bahn_press"
+name = "Deutsche Bahn"
+homepage = "https://www.deutschebahn.com/de/presse"
+kind = "press_source"
+actor_type = "company"
+company_id = "deutsche_bahn"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "rheinmetall_press"
+name = "Rheinmetall"
+homepage = "https://www.rheinmetall.com/en/media/news"
+kind = "press_source"
+actor_type = "company"
+company_id = "rheinmetall"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "facility_manager"
+name = "Der Facility Manager"
+homepage = "https://www.facility-manager.de"
+kind = "outlet"
+outlet_type = "trade_press"
+owner_group = "FORUM Zeitschriften und Spezialmedien GmbH"
+sector = "Real estate"
+paywall_model = "mixed"
+feeds = ["https://www.facility-manager.de/feed/"]
+status = "blocked"
+reason = "homepage blocked (HTTP 403)"
+checked = 2026-12-02
