@@ -105,6 +105,8 @@ class RunContext:
         dry_run (bool): If True, nothing is written.
         backfill (bool): If True, the run imports the history without the per-run caps.
         deadline (datetime): Time after which the collectors start no new work.
+        budget_end (Optional[datetime]): End of the time budget of the running collector;
+            None if it has none.
         written (Counter): Number of records emitted per dataset.
     """
 
@@ -133,6 +135,7 @@ class RunContext:
         self.dry_run = dry_run
         self.backfill = backfill
         self.deadline = started + timedelta(minutes=settings.run_deadline_minutes)
+        self.budget_end: Optional[datetime] = None
         self._clock = clock
         self._seen: dict[tuple[str, Optional[str]], SeenStore] = {}
         self.written: Counter[str] = Counter()
@@ -146,13 +149,27 @@ class RunContext:
         """Current UTC time, used as observed_at of new records."""
         return self._clock()
 
+    def set_budget(self, minutes: Optional[float]) -> None:
+        """Starts the time budget of the collector that runs next.
+
+        Backfill runs have no budgets: they import the history up to the run deadline.
+
+        Args:
+            minutes: Minutes from now; None removes the budget.
+        """
+        if minutes is None or self.backfill:
+            self.budget_end = None
+        else:
+            self.budget_end = self.now() + timedelta(minutes=minutes)
+
     def past_deadline(self) -> bool:
-        """Tells whether the run deadline has passed.
+        """Tells whether the run deadline or the time budget of the running collector has passed.
 
         Returns:
-            bool: True if the collectors should start no new work.
+            bool: True if the running collector should start no new work.
         """
-        return self.now() >= self.deadline
+        now = self.now()
+        return now >= self.deadline or (self.budget_end is not None and now >= self.budget_end)
 
     def seen(self, dataset: str, shard: Optional[str] = None) -> SeenStore:
         """Returns the seen store of a dataset or of one of its shards, loading it on first use.
@@ -254,10 +271,16 @@ class Collector(ABC):
         min_days_between_runs: Days that must pass after the last complete run
             before the collector runs again; 0 runs it in every run. Applies only
             to collectors whose data can be fetched later without loss.
+        max_minutes: Time budget of the collector outside backfill runs. After it
+            the collector starts no new work, as at the run deadline, so that a slow
+            source does not take the time of the collectors after it; None: only the
+            run deadline applies. Applies only to collectors whose data can be
+            fetched later without loss.
     """
     name: ClassVar[str]
     datasets: ClassVar[tuple[str, ...]]
     min_days_between_runs: ClassVar[int] = 0
+    max_minutes: ClassVar[Optional[float]] = None
 
     @abstractmethod
     def collect(self, ctx: RunContext, entry: CollectorEntry) -> CollectorResult:

@@ -367,6 +367,7 @@ dataset.economics.germany/
 - **Gemini returns an unusable response:** the batch is split in halves down to single items; items without usable labels are written without annotation.
 - **Gemini quota, call budget or API error:** the annotation stops; the remaining items are written without annotation. A quota or API error marks the collector as failed; reaching the call budget does not.
 - **Run deadline:** after `RUN_DEADLINE_MINUTES` the collectors start no new work; a collector that stops early has the status `partial` and continues in the next run.
+- **Slow statistical provider:** the series collectors (`ecb`, `bundesbank`, `eurostat`, `electricity`) stop at their time budget (`max_minutes`, about twice the usual duration; not in `backfill` runs) with the status `partial`, so that the collectors after them still run. The cursor `resume_at` names the first series that was not fetched; the next run starts with it.
 - **Concurrent pushes:** the workflow pulls with rebase and retries the push up to three times.
 
 ---

@@ -1,8 +1,13 @@
 """Tests of the SDMX collectors of Eurostat, the ECB and the Bundesbank with a fake web."""
+from dataclasses import replace
+from datetime import timedelta
+
 import pytest
 
+from collectors.base import RunContext
 from collectors.sdmx import BundesbankCollector, EcbCollector, EurostatCollector, parse_sdmx_csv, parse_timestamp
-from conftest import CATALOG_FIXTURE, read_dataset
+from conftest import CATALOG_FIXTURE, RUN_STARTED, read_dataset
+from settings import Settings
 from state import CollectorEntry
 
 ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
@@ -94,3 +99,24 @@ def test_refusal_stops_the_collector_with_an_error(make_ctx, fake_web) -> None:
     result = EurostatCollector(CATALOG_FIXTURE).collect(ctx, CollectorEntry(first_run=ctx.today))
     assert result.error is not None and result.error.startswith("blocked")
     assert not result.complete
+
+
+def test_run_stopped_by_the_time_budget_resumes_with_the_remaining_series(make_ctx, fake_web, tmp_path) -> None:
+    for geo in ("DE", "EA21"):
+        fake_web.add(ESTAT_URL.format(geo=geo), estat_csv(geo, [("2026-09", "3.3")]), content_type="text/csv")
+    # Every request takes ten minutes, more than the budget of the collector
+    ctx = RunContext(replace(Settings(), output_dir=tmp_path / "data"), fake_web.client(), RUN_STARTED,
+                     clock=lambda: RUN_STARTED + timedelta(minutes=10 * len(fake_web.requested)))
+    ctx.set_budget(EurostatCollector.max_minutes)
+
+    first = EurostatCollector(CATALOG_FIXTURE).collect(ctx, CollectorEntry(first_run=ctx.today))
+
+    assert not first.complete and first.counters["deferred"] == 1
+    assert first.cursor == {"resume_at": "hicp_inflation_yoy.EA"}
+    assert len(fake_web.requested) == 1 and ".DE?" in fake_web.requested[0]
+
+    ctx = make_ctx(started=RUN_STARTED + timedelta(days=3))
+    second = EurostatCollector(CATALOG_FIXTURE).collect(ctx, CollectorEntry(first_run=ctx.today, cursor=first.cursor))
+
+    assert second.complete and second.cursor == {}
+    assert [".EA21?" in url for url in fake_web.requested[1:]] == [True, False]

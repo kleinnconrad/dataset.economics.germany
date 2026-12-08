@@ -12,7 +12,10 @@ stays written.
 
 The run has a deadline (RUN_DEADLINE_MINUTES): the collectors start no new
 work after it, and a collector that has not started by then is skipped, so
-that the workflow commits the data before its timeout. Collectors with
+that the workflow commits the data before its timeout. The statistical
+collectors also have a time budget (``Collector.max_minutes``), after which
+they stop as at the deadline, so that one slow provider does not take the
+time of the collectors after it. Collectors with
 ``min_days_between_runs`` run only when that many days have passed since
 their last complete run. A backfill run imports the history of all
 collectors except the feeds and ignores these intervals.
@@ -59,7 +62,7 @@ class CollectorOutcome:
     """Result of one collector in a run.
 
     Attributes:
-        status (str): ok; partial if the collector stopped at the run deadline or a quota;
+        status (str): ok; partial if the collector stopped at the run deadline, its time budget or a quota;
             not_due if it is not due in this run; failed or skipped.
         records (dict[str, int]): Records written per dataset.
         counters (dict): Counters reported by the collector.
@@ -202,7 +205,11 @@ def _run_collector(ctx: RunContext, states: CollectorStates, collector: Collecto
         logger.error("Collector %s skipped: %s", collector.name, message)
         states.record_failure(collector.name, started, f"skipped: {message}")
         return CollectorOutcome(status="skipped", error=message)
-    logger.info("Collector %s started.", collector.name)
+    ctx.set_budget(collector.max_minutes)
+    if ctx.budget_end is None:
+        logger.info("Collector %s started.", collector.name)
+    else:
+        logger.info("Collector %s started; time budget %g minutes.", collector.name, collector.max_minutes)
     try:
         result = collector.collect(ctx, entry)
     except CollectorSkipped as e:
@@ -218,6 +225,8 @@ def _run_collector(ctx: RunContext, states: CollectorStates, collector: Collecto
         states.record_failure(collector.name, started, f"{e.__class__.__name__}: {e}")
         written = {name: count - before[name] for name, count in ctx.written.items() if count - before[name]}
         return CollectorOutcome(status="failed", records=written, error=f"{e.__class__.__name__}: {e}")
+    finally:
+        ctx.set_budget(None)
     written = {name: count - before[name] for name, count in ctx.written.items() if count - before[name]}
     states.record_success(collector.name, started, result.cursor, complete=result.complete)
     if result.error:

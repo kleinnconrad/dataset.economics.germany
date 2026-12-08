@@ -20,8 +20,9 @@ the day of the run are stored, because the current day is incomplete.
 
 Records: vintages of each series in ``economic_series`` (see ``collectors/series.py``).
 
-Schedule: every run; at the run deadline the collector stops and the remaining series follow
-in the next run.
+Schedule: every run, with a time budget of two minutes (usually under one minute for 14
+series). At the budget or the run deadline the collector stops; the next run starts with the
+remaining series and then fetches the others.
 """
 import logging
 from datetime import date, datetime, timedelta, timezone
@@ -133,6 +134,7 @@ class ElectricityCollector(Collector):
     """Writes vintages of the SMARD electricity series of the catalog."""
     name = "electricity"
     datasets = (DATASET,)
+    max_minutes = 2
 
     def __init__(self, catalog_path: Path = CONFIG_PATH) -> None:
         """Initializes the collector.
@@ -147,12 +149,12 @@ class ElectricityCollector(Collector):
 
         Args:
             ctx: The run context.
-            entry: Run history of this collector.
+            entry: Run history of this collector; the cursor names the series at which the previous run stopped.
 
         Returns:
-            CollectorResult: Counters.
+            CollectorResult: Counters and the cursor.
         """
         catalog = active_series(PROVIDER, self._catalog_path)
         writer = SeriesWriter(ctx, SOURCE_ID, LICENSE)
         return collect_series(ctx, catalog, lambda series: fetch_series(ctx, series, writer.stored_values(series)),
-                              writer, "SMARD")
+                              writer, "SMARD", resume_at=entry.cursor.get("resume_at"))
