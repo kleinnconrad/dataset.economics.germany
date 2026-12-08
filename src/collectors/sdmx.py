@@ -31,8 +31,10 @@ Records: vintages of each series in ``economic_series`` (see ``collectors/series
 History: all periods that the provider publishes, on the first run.
 
 Schedule: every run, because statistics are released on many days of the month and
-``observed_at`` should be close to the release. At the run deadline the collector stops; the
-remaining series follow in the next run.
+``observed_at`` should be close to the release. Each provider has a time budget
+(``max_minutes``, about twice its usual duration), so that a slow provider does not take the
+time of the collectors after it. At the budget or the run deadline the collector stops; the
+next run starts with the remaining series and then fetches the others.
 """
 import csv
 import io
@@ -211,40 +213,49 @@ class SdmxCollector(Collector):
 
         Args:
             ctx: The run context.
-            entry: Run history of this collector.
+            entry: Run history of this collector; the cursor names the series at which the previous run stopped.
 
         Returns:
-            CollectorResult: Counters; an error if all series failed or the provider refused the requests.
+            CollectorResult: Counters and the cursor; an error if all series failed or the provider refused
+            the requests.
         """
         catalog = active_series(self.provider.name, self._catalog_path)
         return collect_series(ctx, catalog, lambda series: fetch_series(ctx, self.provider, series),
-                              SeriesWriter(ctx, self.provider.source_id, self.provider.license), self.provider.name)
+                              SeriesWriter(ctx, self.provider.source_id, self.provider.license), self.provider.name,
+                              resume_at=entry.cursor.get("resume_at"))
 
 
 class EurostatCollector(SdmxCollector):
     """Writes vintages of the Eurostat series of the catalog."""
     name = "eurostat"
     provider = EUROSTAT
+    # Usually about 3 minutes for 143 series
+    max_minutes = 6
 
 
 class EcbCollector(SdmxCollector):
     """Writes vintages of the ECB series of the catalog."""
     name = "ecb"
     provider = ECB
+    # Usually 0.5 to 2.5 minutes for 27 series
+    max_minutes = 5
 
 
 class BundesbankCollector(SdmxCollector):
     """Writes vintages of the Bundesbank series of the catalog."""
     name = "bundesbank"
     provider = BUNDESBANK
+    # Usually under half a minute for 19 series
+    max_minutes = 2
 
 
 def collect_series(ctx: RunContext, catalog: Sequence[Series], fetch: Callable[[Series], SeriesData],
-                   writer: SeriesWriter, label: str) -> CollectorResult:
+                   writer: SeriesWriter, label: str, resume_at: Optional[str] = None) -> CollectorResult:
     """Fetches the series one after another and emits their vintages.
 
-    Shared by the series collectors: a quota stops the collector until the next run, a refusal
-    stops it with an error, and a single failing series is counted and skipped.
+    Shared by the series collectors: the run deadline, the time budget of the collector or a
+    quota stops the collector until the next run, a refusal stops it with an error, and a single
+    failing series is counted and skipped.
 
     Args:
         ctx: The run context.
@@ -252,19 +263,32 @@ def collect_series(ctx: RunContext, catalog: Sequence[Series], fetch: Callable[[
         fetch: Function that returns the ``SeriesData`` of a series.
         writer: The vintage writer.
         label: Name of the provider for the log.
+        resume_at: Series id at which the previous run stopped (cursor ``resume_at``). The series
+            are fetched from it to the end of the catalog and then from the start, so that the
+            series left over by a stopped run are not left over again.
 
     Returns:
-        CollectorResult: Counters, completeness and an error message if needed.
+        CollectorResult: Counters, completeness, an error message if needed and the cursor:
+        ``resume_at`` names the first series that was not fetched if the collector stopped
+        early, and is removed after a complete pass.
     """
     counters: dict[str, Any] = {"series": len(catalog), "new": 0, "revised": 0, "unchanged": 0, "not_found": 0,
                                 "failed": 0, "incomplete": 0, "values": 0}
     complete = True
     error: Optional[str] = None
     not_found: list[str] = []
+    stopped_at: Optional[str] = None
+    ids = [series.series_id for series in catalog]
+    if resume_at in ids:
+        start = ids.index(resume_at)
+        catalog = [*catalog[start:], *catalog[:start]]
     for position, series in enumerate(catalog):
         if ctx.past_deadline():
             counters["deferred"] = len(catalog) - position
             complete = False
+            stopped_at = series.series_id
+            logger.warning("%s reached the time budget or the run deadline; %d series follow in the next run, "
+                           "starting with %s.", label, counters["deferred"], series.series_id)
             break
         try:
             data = fetch(series)
@@ -274,11 +298,13 @@ def collect_series(ctx: RunContext, catalog: Sequence[Series], fetch: Callable[[
                            series.series_id, e)
             counters["deferred"] = len(catalog) - position
             complete = False
+            stopped_at = series.series_id
             break
         except BlockedError as e:
             logger.error("%s refused the request; no further requests in this run: %s", label, e)
             error = f"blocked: {e}"
             complete = False
+            stopped_at = series.series_id
             break
         except NotFoundError as e:
             logger.warning("%s series %s not found (discontinued or wrong key): %s", label, series.series_id, e)
@@ -308,4 +334,5 @@ def collect_series(ctx: RunContext, catalog: Sequence[Series], fetch: Callable[[
     logger.info("%s: %d new and %d revised series (%d values), %d unchanged, %d not found, %d failed.", label,
                 counters["new"], counters["revised"], counters["values"], counters["unchanged"], counters["not_found"],
                 counters["failed"])
-    return CollectorResult(counters=counters, complete=complete, error=error)
+    cursor = {"resume_at": stopped_at} if stopped_at is not None else {}
+    return CollectorResult(cursor=cursor, counters=counters, complete=complete, error=error)

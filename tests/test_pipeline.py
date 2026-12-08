@@ -73,6 +73,20 @@ class SlowCollector(Collector):
         return CollectorResult()
 
 
+class BudgetedCollector(Collector):
+    """Has a time budget of five minutes, takes ten and reports whether it had to stop."""
+    name = "budgeted"
+    datasets = ()
+    max_minutes = 5
+
+    def __init__(self, now: list[datetime]) -> None:
+        self._now = now
+
+    def collect(self, ctx: RunContext, entry: CollectorEntry) -> CollectorResult:
+        self._now[0] += timedelta(minutes=10)
+        return CollectorResult(complete=not ctx.past_deadline())
+
+
 def settings_for(tmp_path, **overrides) -> Settings:
     return replace(Settings(), output_dir=tmp_path / "data", **overrides)
 
@@ -152,6 +166,24 @@ def test_collectors_after_the_run_deadline_are_skipped(tmp_path, fake_web) -> No
     assert "run deadline" in (summary.collectors["writer"].error or "")
     assert summary.failed == ["writer"]
     assert not (settings.output_dir / "companies").exists()
+
+
+def test_time_budget_stops_only_its_own_collector(tmp_path, fake_web) -> None:
+    settings = settings_for(tmp_path)
+    now = [RUN_STARTED]
+
+    summary = run_pipeline(settings, [BudgetedCollector(now), WritingCollector()], web=fake_web.client(),
+                           clock=lambda: now[0])
+
+    assert summary.collectors["budgeted"].status == "partial"
+    assert summary.collectors["writer"].status == "ok"
+    assert summary.failed == []
+
+    # Backfill runs have no budgets
+    now[0] = RUN_STARTED + timedelta(days=1)
+    backfill = run_pipeline(settings, [BudgetedCollector(now)], web=fake_web.client(), clock=lambda: now[0],
+                            backfill=True)
+    assert backfill.collectors["budgeted"].status == "ok"
 
 
 def test_build_collectors_follows_the_order() -> None:
