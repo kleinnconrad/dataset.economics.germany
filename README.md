@@ -106,30 +106,30 @@ The table lists the variables that carry content and the dataset (table) that st
 
 ## Dataset Overview
 <!-- DATASET_OVERVIEW_START -->
-**Last updated:** 2026-12-22 07:45 UTC
+**Last updated:** 2026-12-25 07:48 UTC
 
 | Dataset | Records | Items | Files | Observed | Content |
 |---|---|---|---|---|---|
-| `economic_series` | 1,093 | 238 | 18 | 2026-10-25 to 2026-12-22 | A vintage of a statistical series: all values at the first observation, then the added, revised and removed periods. |
+| `economic_series` | 1,123 | 238 | 19 | 2026-10-25 to 2026-12-25 | A vintage of a statistical series: all values at the first observation, then the added, revised and removed periods. |
 | `series_catalog` | 238 | 238 | 1 | 2026-10-25 to 2026-10-25 | An entry of the series catalog, recorded when it appears or changes. |
-| `news_items` | 29,677 | 29,653 | 18 | 2026-10-25 to 2026-12-22 | Metadata of one news article. The text is not stored. |
-| `press_releases` | 1,231 | 1,225 | 18 | 2026-10-25 to 2026-12-22 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 7,893 | 7,893 | 18 | 2026-10-25 to 2026-12-22 | Gemini labels of one news article or press release. |
+| `news_items` | 30,975 | 30,950 | 19 | 2026-10-25 to 2026-12-25 | Metadata of one news article. The text is not stored. |
+| `press_releases` | 1,263 | 1,257 | 19 | 2026-10-25 to 2026-12-25 | Metadata of one press release. The text is not stored. |
+| `text_annotations` | 8,293 | 8,293 | 19 | 2026-10-25 to 2026-12-25 | Gemini labels of one news article or press release. |
 | `companies` | 110 | 110 | 1 | 2026-10-25 to 2026-10-25 | An entry of the company registry, recorded when it appears or changes. |
 | `wikipedia_pageviews` | 990 | 990 | 9 | 2026-10-25 to 2026-12-22 | Daily views of the German Wikipedia article of a registered company. |
 
 **Runs**
 
-- **Latest run:** 2026-12-22 07:29 UTC (normal)
+- **Latest run:** 2026-12-25 07:36 UTC (normal)
   - `bundesbank`: ok (economic_series 5)
-  - `commodities`: ok
+  - `commodities`: not_due
   - `companies`: ok
-  - `ecb`: partial (economic_series 3)
+  - `ecb`: ok (economic_series 10)
   - `electricity`: ok (economic_series 14)
   - `eurostat`: ok (economic_series 1)
-  - `feeds`: ok (news_items 1,524, press_releases 55, text_annotations 400)
+  - `feeds`: ok (news_items 1,298, press_releases 32, text_annotations 400)
   - `series_catalog`: ok
-  - `wikipedia_pageviews`: ok (wikipedia_pageviews 110)
+  - `wikipedia_pageviews`: not_due
 
 **Statistical series**
 
@@ -177,36 +177,36 @@ The table lists the variables that carry content and the dataset (table) that st
 | `urea_price.WLD` | commodities | M | US dollar per metric ton | 1960-01 | 2026-11 | 803 | 2 |
 | `wheat_price.WLD` | commodities | M | US dollar per metric ton | 1960-01 | 2026-11 | 803 | 2 |
 | `zinc_price.WLD` | commodities | M | US dollar per metric ton | 1960-01 | 2026-11 | 803 | 2 |
-| `day_ahead_power_price.DE` | energy | D | euro per MWh | 2018-10-01 | 2026-12-21 | 3,003 | 17 |
-| `grid_load.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_biomass.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_hard_coal.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_hydro.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_lignite.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_natural_gas.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_other_conventional.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_other_renewable.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,372 | 17 |
-| `power_generation_pumped_storage.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,369 | 17 |
-| `power_generation_solar.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_wind_offshore.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `power_generation_wind_onshore.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `residual_load.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-21 | 4,373 | 17 |
-| `eur_chf.EA` | exchange rates | D | Swiss franc per euro | 1999-01-04 | 2026-12-17 | 7,160 | 17 |
-| `eur_cny.EA` | exchange rates | D | yuan renminbi per euro | 2000-01-13 | 2026-12-17 | 6,893 | 17 |
-| `eur_gbp.EA` | exchange rates | D | pound sterling per euro | 1999-01-04 | 2026-12-17 | 7,160 | 17 |
-| `eur_jpy.EA` | exchange rates | D | yen per euro | 1999-01-04 | 2026-12-17 | 7,160 | 17 |
-| `eur_usd.EA` | exchange rates | D | US dollar per euro | 1999-01-04 | 2026-12-17 | 7,160 | 17 |
-| `systemic_stress_index.DE` | financial stress | D | index (0 to 1) | 1980-01-04 | 2026-12-16 | 12,251 | 16 |
-| `systemic_stress_index.EA` | financial stress | D | index (0 to 1) | 1980-01-03 | 2026-12-16 | 12,258 | 16 |
-| `truck_toll_mileage_index.DE` | high frequency activity | D | index, 2021 = 100 | 2008-01-01 | 2026-12-12 | 6,921 | 8 |
+| `day_ahead_power_price.DE` | energy | D | euro per MWh | 2018-10-01 | 2026-12-24 | 3,007 | 18 |
+| `grid_load.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_biomass.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_hard_coal.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_hydro.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_lignite.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_natural_gas.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_other_conventional.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_other_renewable.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,375 | 18 |
+| `power_generation_pumped_storage.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,372 | 18 |
+| `power_generation_solar.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_wind_offshore.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `power_generation_wind_onshore.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `residual_load.DE` | energy | D | MWh per day | 2015-01-01 | 2026-12-24 | 4,376 | 18 |
+| `eur_chf.EA` | exchange rates | D | Swiss franc per euro | 1999-01-04 | 2026-12-24 | 7,165 | 18 |
+| `eur_cny.EA` | exchange rates | D | yuan renminbi per euro | 2000-01-13 | 2026-12-24 | 6,898 | 18 |
+| `eur_gbp.EA` | exchange rates | D | pound sterling per euro | 1999-01-04 | 2026-12-24 | 7,165 | 18 |
+| `eur_jpy.EA` | exchange rates | D | yen per euro | 1999-01-04 | 2026-12-24 | 7,165 | 18 |
+| `eur_usd.EA` | exchange rates | D | US dollar per euro | 1999-01-04 | 2026-12-24 | 7,165 | 18 |
+| `systemic_stress_index.DE` | financial stress | D | index (0 to 1) | 1980-01-04 | 2026-12-18 | 12,253 | 17 |
+| `systemic_stress_index.EA` | financial stress | D | index (0 to 1) | 1980-01-03 | 2026-12-18 | 12,260 | 17 |
+| `truck_toll_mileage_index.DE` | high frequency activity | D | index, 2021 = 100 | 2008-01-01 | 2026-12-18 | 6,927 | 9 |
 | `weekly_activity_index.DE` | high frequency activity | W | percent | 2004-W27 | 2026-W51 | 1,173 | 9 |
 | `house_price_index.DE` | housing | Q | index, 2015 = 100 | 2005-Q1 | 2026-Q2 | 86 | 0 |
 | `house_prices_yoy.DE` | housing | Q | percent change on the same quarter of the previous year | 2006-Q1 | 2026-Q2 | 82 | 0 |
 | `house_prices_yoy.EA` | housing | Q | percent change on the same quarter of the previous year | 2006-Q1 | 2026-Q2 | 82 | 0 |
-| `bund_yield_10y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-21 | 7,457 | 18 |
-| `bund_yield_2y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-21 | 7,457 | 18 |
-| `bund_yield_30y.DE` | interest rates | D | percent per annum | 2000-08-01 | 2026-12-21 | 6,705 | 18 |
-| `bund_yield_5y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-21 | 7,457 | 18 |
+| `bund_yield_10y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-23 | 7,459 | 19 |
+| `bund_yield_2y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-23 | 7,459 | 19 |
+| `bund_yield_30y.DE` | interest rates | D | percent per annum | 2000-08-01 | 2026-12-23 | 6,707 | 19 |
+| `bund_yield_5y.DE` | interest rates | D | percent per annum | 1997-08-07 | 2026-12-23 | 7,459 | 19 |
 | `corporate_loan_rate_new_business.DE` | interest rates | M | percent per annum | 2000-01 | 2026-10 | 322 | 2 |
 | `corporate_loan_rate_new_business.EA` | interest rates | M | percent per annum | 2000-01 | 2026-10 | 322 | 2 |
 | `ecb_deposit_facility_rate.EA` | interest rates | D | percent per annum | 1999-01-01 | 2026-12-23 | 70 | 1 |
@@ -214,9 +214,9 @@ The table lists the variables that carry content and the dataset (table) that st
 | `ecb_marginal_lending_rate.EA` | interest rates | D | percent per annum | 1999-01-01 | 2026-12-23 | 70 | 1 |
 | `euribor_12m.EA` | interest rates | M | percent per annum | 1994-01 | 2026-11 | 395 | 2 |
 | `euribor_3m.EA` | interest rates | M | percent per annum | 1994-01 | 2026-11 | 395 | 2 |
-| `euro_area_aaa_yield_10y.EA` | interest rates | D | percent per annum | 2004-09-06 | 2026-12-18 | 5,699 | 17 |
-| `euro_area_aaa_yield_2y.EA` | interest rates | D | percent per annum | 2004-09-06 | 2026-12-18 | 5,699 | 17 |
-| `euro_short_term_rate.EA` | interest rates | D | percent per annum | 2019-10-01 | 2026-12-21 | 1,851 | 17 |
+| `euro_area_aaa_yield_10y.EA` | interest rates | D | percent per annum | 2004-09-06 | 2026-12-23 | 5,702 | 18 |
+| `euro_area_aaa_yield_2y.EA` | interest rates | D | percent per annum | 2004-09-06 | 2026-12-23 | 5,702 | 18 |
+| `euro_short_term_rate.EA` | interest rates | D | percent per annum | 2019-10-01 | 2026-12-23 | 1,853 | 18 |
 | `expected_real_rate_10y.DE` | interest rates | M | percent per annum | 1989-10 | 2026-12 | 447 | 2 |
 | `long_term_interest_rate.DE` | interest rates | M | percent per annum | 1990-01 | 2026-11 | 443 | 2 |
 | `long_term_interest_rate.ES` | interest rates | M | percent per annum | 1991-11 | 2026-11 | 421 | 3 |
@@ -255,7 +255,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `gdp_real_qoq.AT` | output and demand | Q | percent change on the previous quarter | 1995-Q2 | 2026-Q3 | 126 | 2 |
 | `gdp_real_qoq.DE` | output and demand | Q | percent change on the previous quarter | 1991-Q2 | 2026-Q3 | 142 | 2 |
 | `gdp_real_qoq.EA` | output and demand | Q | percent change on the previous quarter | 1995-Q2 | 2026-Q3 | 126 | 2 |
-| `gdp_real_qoq.ES` | output and demand | Q | percent change on the previous quarter | 1995-Q2 | 2026-Q3 | 126 | 1 |
+| `gdp_real_qoq.ES` | output and demand | Q | percent change on the previous quarter | 1995-Q2 | 2026-Q3 | 126 | 2 |
 | `gdp_real_qoq.FR` | output and demand | Q | percent change on the previous quarter | 1980-Q2 | 2026-Q3 | 186 | 2 |
 | `gdp_real_qoq.IT` | output and demand | Q | percent change on the previous quarter | 1996-Q2 | 2026-Q3 | 122 | 2 |
 | `gdp_real_qoq.NL` | output and demand | Q | percent change on the previous quarter | 1996-Q2 | 2026-Q3 | 122 | 1 |
@@ -410,16 +410,16 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Company | Annotated items |
 |---|---|
-| Nvidia | 209 |
-| Volkswagen | 144 |
-| Alphabet | 127 |
-| Amazon | 87 |
-| Ford | 50 |
-| Mercedes-Benz Group | 48 |
-| Lufthansa | 45 |
-| Apple | 43 |
+| Nvidia | 124 |
+| Alphabet | 121 |
+| Volkswagen | 118 |
+| Amazon | 80 |
+| Ford | 51 |
+| Apple | 41 |
+| Mercedes-Benz Group | 38 |
 | Tesla | 36 |
-| Deutsche Telekom | 33 |
+| Deutsche Telekom | 35 |
+| Lufthansa | 34 |
 
 **Sources**
 
@@ -431,58 +431,58 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
-| agrarzeitung | trade press | active | 508 | 258 | 25.8% (131) | 0.0% (0) | 2026-12-21 |
-| airliners.de | trade press | active | 890 | 455 | 16.5% (147) | 10.1% (90) | 2026-12-22 |
-| Augsburger Allgemeine | regional daily | active | 300 | 133 | 45.3% (136) | 0.0% (0) | 2026-12-22 |
-| Automobilwoche | trade press | active | 448 | 228 | 29.7% (133) | 29.2% (131) | 2026-12-22 |
-| Berliner Zeitung | regional daily | active | 381 | 212 | 36.2% (138) | 36.2% (138) | 2026-12-21 |
-| Bild | tabloid | active | 114 | 61 | 84.2% (96) | 84.2% (96) | 2026-12-21 |
-| BR24 | public broadcaster regional | active | 491 | 310 | 31.0% (152) | 0.0% (0) | 2026-12-22 |
-| Börsen-Zeitung | business daily | active | 1,990 | 981 | 8.2% (163) | 8.2% (163) | 2026-12-22 |
-| Capital | business magazine | active | 360 | 182 | 39.4% (142) | 0.0% (0) | 2026-12-22 |
-| CHEManager | trade press | active | 123 | 60 | 81.3% (100) | 81.3% (100) | 2026-12-21 |
-| Der Spiegel | weekly magazine | active | 483 | 243 | 29.8% (144) | 0.0% (0) | 2026-12-22 |
-| Der Tagesspiegel | national daily | active | 1,129 | 578 | 13.4% (151) | 0.0% (0) | 2026-12-22 |
-| Deutsche Handwerks Zeitung | trade press | active | 248 | 119 | 48.8% (121) | 0.0% (0) | 2026-12-17 |
-| Deutschlandfunk | public broadcaster national | active | 22 | 13 | 100.0% (22) | 100.0% (22) | 2026-12-21 |
-| Die Welt | national daily | active | 4,328 | 2,279 | 3.8% (166) | 3.7% (158) | 2026-12-22 |
-| DWDL.de | trade press | active | 520 | 270 | 27.1% (141) | 26.9% (140) | 2026-12-22 |
-| ES&T | trade press | active | 108 | 54 | 100.0% (108) | 100.0% (108) | 2026-12-21 |
-| FinanzNachrichten.de | financial portal | active | 369 | 189 | 38.5% (142) | 38.5% (142) | 2026-12-21 |
-| Focus Online | weekly magazine | active | 878 | 442 | 15.9% (140) | 15.9% (140) | 2026-12-22 |
-| Freie Presse | regional daily | active | 184 | 95 | 68.5% (126) | 0.0% (0) | 2026-12-22 |
-| Hamburger Abendblatt | regional daily | active | 583 | 289 | 22.6% (132) | 8.7% (51) | 2026-12-22 |
-| Handelsblatt | business daily | active | 2,943 | 1,586 | 5.6% (165) | 5.3% (156) | 2026-12-22 |
-| hessenschau.de | public broadcaster regional | active | 108 | 55 | 91.7% (99) | 0.0% (0) | 2026-12-21 |
+| agrarzeitung | trade press | active | 531 | 254 | 26.2% (139) | 0.0% (0) | 2026-12-23 |
+| airliners.de | trade press | active | 940 | 465 | 16.5% (155) | 10.4% (98) | 2026-12-25 |
+| Augsburger Allgemeine | regional daily | active | 310 | 129 | 46.5% (144) | 0.0% (0) | 2026-12-25 |
+| Automobilwoche | trade press | active | 461 | 217 | 30.6% (141) | 30.2% (139) | 2026-12-23 |
+| Berliner Zeitung | regional daily | active | 404 | 206 | 36.1% (146) | 36.1% (146) | 2026-12-25 |
+| Bild | tabloid | active | 119 | 65 | 84.9% (101) | 84.9% (101) | 2026-12-24 |
+| BR24 | public broadcaster regional | active | 511 | 287 | 31.5% (161) | 0.0% (0) | 2026-12-25 |
+| Börsen-Zeitung | business daily | active | 2,060 | 953 | 8.3% (172) | 8.3% (172) | 2026-12-23 |
+| Capital | business magazine | active | 378 | 180 | 39.7% (150) | 0.0% (0) | 2026-12-25 |
+| CHEManager | trade press | active | 124 | 55 | 81.5% (101) | 81.5% (101) | 2026-12-22 |
+| Der Spiegel | weekly magazine | active | 505 | 238 | 30.1% (152) | 0.0% (0) | 2026-12-25 |
+| Der Tagesspiegel | national daily | active | 1,164 | 549 | 13.7% (160) | 0.0% (0) | 2026-12-25 |
+| Deutsche Handwerks Zeitung | trade press | active | 264 | 123 | 48.9% (129) | 0.0% (0) | 2026-12-23 |
+| Deutschlandfunk | public broadcaster national | active | 23 | 12 | 100.0% (23) | 100.0% (23) | 2026-12-22 |
+| Die Welt | national daily | active | 4,568 | 2,250 | 3.8% (175) | 3.7% (167) | 2026-12-25 |
+| DWDL.de | trade press | active | 541 | 261 | 27.5% (149) | 27.4% (148) | 2026-12-24 |
+| ES&T | trade press | active | 114 | 54 | 100.0% (114) | 100.0% (114) | 2026-12-25 |
+| FinanzNachrichten.de | financial portal | active | 389 | 192 | 38.6% (150) | 38.6% (150) | 2026-12-24 |
+| Focus Online | weekly magazine | active | 911 | 413 | 16.2% (148) | 16.2% (148) | 2026-12-25 |
+| Freie Presse | regional daily | active | 189 | 92 | 69.3% (131) | 0.0% (0) | 2026-12-25 |
+| Hamburger Abendblatt | regional daily | active | 604 | 274 | 23.2% (140) | 8.9% (54) | 2026-12-25 |
+| Handelsblatt | business daily | active | 3,055 | 1,545 | 5.7% (174) | 5.4% (165) | 2026-12-25 |
+| hessenschau.de | public broadcaster regional | active | 113 | 53 | 92.0% (104) | 0.0% (0) | 2026-12-24 |
 | Immobilien Zeitung | trade press | removed | 0 | 0 | 0.0% (0) | 0.0% (0) | none |
-| Kölner Stadt-Anzeiger | regional daily | active | 324 | 213 | 39.5% (128) | 39.5% (128) | 2026-12-22 |
-| manager magazin | business magazine | active | 529 | 280 | 28.4% (150) | 0.0% (0) | 2026-12-22 |
-| MDR | public broadcaster regional | active | 75 | 38 | 98.7% (74) | 0.0% (0) | 2026-12-22 |
-| n-tv.de | online only | active | 530 | 277 | 27.2% (144) | 27.0% (143) | 2026-12-22 |
-| Neue Osnabrücker Zeitung | regional daily | active | 491 | 249 | 28.1% (138) | 0.0% (0) | 2026-12-22 |
-| onvista | financial portal | active | 697 | 355 | 19.9% (139) | 0.0% (0) | 2026-12-22 |
-| Pharmazeutische Zeitung | trade press | active | 508 | 281 | 25.4% (129) | 0.0% (0) | 2026-12-22 |
-| pv magazine Deutschland | trade press | active | 180 | 93 | 70.6% (127) | 47.8% (86) | 2026-12-21 |
-| rbb24 | public broadcaster regional | active | 136 | 70 | 80.9% (110) | 0.0% (0) | 2026-12-21 |
-| Rheinische Post | regional daily | active | 362 | 190 | 38.7% (140) | 0.0% (0) | 2026-12-22 |
-| Stern | weekly magazine | active | 367 | 187 | 39.2% (144) | 0.0% (0) | 2026-12-22 |
-| Stuttgarter Zeitung | regional daily | active | 870 | 514 | 17.1% (149) | 0.0% (0) | 2026-12-22 |
-| Süddeutsche Zeitung | national daily | active | 278 | 144 | 55.0% (153) | 0.0% (0) | 2026-12-21 |
-| t-online | online only | active | 215 | 108 | 63.7% (137) | 0.0% (0) | 2026-12-22 |
-| t3n | trade press | active | 368 | 188 | 37.5% (138) | 0.0% (0) | 2026-12-22 |
-| tagesschau.de | public broadcaster national | active | 451 | 232 | 32.8% (148) | 0.0% (0) | 2026-12-22 |
-| taz | national daily | active | 465 | 232 | 31.2% (145) | 0.0% (0) | 2026-12-22 |
-| teltarif.de | trade press | active | 378 | 198 | 37.8% (143) | 0.0% (0) | 2026-12-22 |
-| Thüringer Allgemeine | regional daily | active | 458 | 227 | 29.3% (134) | 7.9% (36) | 2026-12-22 |
-| VDI nachrichten | trade press | active | 86 | 42 | 93.0% (80) | 91.9% (79) | 2026-12-21 |
-| Versicherungswirtschaft heute | trade press | active | 326 | 175 | 39.3% (128) | 39.3% (128) | 2026-12-22 |
-| wallstreet-online | financial portal | active | 1,589 | 809 | 9.1% (145) | 9.1% (145) | 2026-12-22 |
-| WAZ | regional daily | active | 396 | 204 | 33.8% (134) | 8.6% (34) | 2026-12-22 |
-| WDR | public broadcaster regional | active | 292 | 152 | 51.0% (149) | 0.0% (0) | 2026-12-22 |
+| Kölner Stadt-Anzeiger | regional daily | active | 349 | 223 | 39.0% (136) | 39.0% (136) | 2026-12-24 |
+| manager magazin | business magazine | active | 556 | 284 | 28.4% (158) | 0.0% (0) | 2026-12-24 |
+| MDR | public broadcaster regional | active | 76 | 30 | 98.7% (75) | 0.0% (0) | 2026-12-22 |
+| n-tv.de | online only | active | 557 | 274 | 27.3% (152) | 27.1% (151) | 2026-12-24 |
+| Neue Osnabrücker Zeitung | regional daily | active | 514 | 246 | 28.4% (146) | 0.0% (0) | 2026-12-25 |
+| onvista | financial portal | active | 728 | 357 | 20.2% (147) | 0.0% (0) | 2026-12-25 |
+| Pharmazeutische Zeitung | trade press | active | 538 | 281 | 25.5% (137) | 0.0% (0) | 2026-12-24 |
+| pv magazine Deutschland | trade press | active | 190 | 93 | 71.1% (135) | 49.5% (94) | 2026-12-25 |
+| rbb24 | public broadcaster regional | active | 139 | 63 | 81.3% (113) | 0.0% (0) | 2026-12-23 |
+| Rheinische Post | regional daily | active | 382 | 190 | 38.7% (148) | 0.0% (0) | 2026-12-24 |
+| Stern | weekly magazine | active | 387 | 187 | 39.3% (152) | 0.0% (0) | 2026-12-25 |
+| Stuttgarter Zeitung | regional daily | active | 892 | 487 | 17.6% (157) | 0.0% (0) | 2026-12-24 |
+| Süddeutsche Zeitung | national daily | active | 293 | 144 | 55.3% (162) | 0.0% (0) | 2026-12-24 |
+| t-online | online only | active | 227 | 107 | 63.9% (145) | 0.0% (0) | 2026-12-25 |
+| t3n | trade press | active | 388 | 188 | 37.6% (146) | 0.0% (0) | 2026-12-25 |
+| tagesschau.de | public broadcaster national | active | 466 | 212 | 33.7% (157) | 0.0% (0) | 2026-12-25 |
+| taz | national daily | active | 480 | 218 | 32.1% (154) | 0.0% (0) | 2026-12-24 |
+| teltarif.de | trade press | active | 398 | 198 | 37.9% (151) | 0.0% (0) | 2026-12-24 |
+| Thüringer Allgemeine | regional daily | active | 471 | 206 | 30.1% (142) | 8.7% (41) | 2026-12-25 |
+| VDI nachrichten | trade press | active | 90 | 45 | 93.3% (84) | 92.2% (83) | 2026-12-24 |
+| Versicherungswirtschaft heute | trade press | active | 335 | 171 | 40.6% (136) | 40.6% (136) | 2026-12-24 |
+| wallstreet-online | financial portal | active | 1,647 | 779 | 9.3% (153) | 9.3% (153) | 2026-12-25 |
+| WAZ | regional daily | active | 407 | 180 | 34.9% (142) | 9.3% (38) | 2026-12-25 |
+| WDR | public broadcaster regional | active | 300 | 143 | 52.3% (157) | 0.0% (0) | 2026-12-24 |
 | WEIN+MARKT | trade press | active | 38 | 38 | 60.5% (23) | 15.8% (6) | 2026-12-18 |
-| Weser-Kurier | regional daily | active | 353 | 195 | 38.8% (137) | 0.0% (0) | 2026-12-22 |
-| WirtschaftsWoche | business magazine | active | 870 | 455 | 18.6% (162) | 18.5% (161) | 2026-12-22 |
-| ZDFheute | public broadcaster national | active | 537 | 266 | 27.4% (147) | 22.2% (119) | 2026-12-22 |
+| Weser-Kurier | regional daily | active | 373 | 194 | 38.9% (145) | 0.0% (0) | 2026-12-25 |
+| WirtschaftsWoche | business magazine | active | 917 | 454 | 18.5% (170) | 18.4% (169) | 2026-12-25 |
+| ZDFheute | public broadcaster national | active | 559 | 251 | 27.9% (156) | 22.4% (125) | 2026-12-25 |
 
 </details>
 
@@ -491,53 +491,53 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
-| Alphabet | company | active | 180 | 102 | 100.0% (180) | 100.0% (180) | 2026-12-21 |
-| Amazon | company | active | 91 | 52 | 100.0% (91) | 83.5% (76) | 2026-12-21 |
+| Alphabet | company | active | 184 | 98 | 100.0% (184) | 100.0% (184) | 2026-12-23 |
+| Amazon | company | active | 92 | 49 | 100.0% (92) | 83.7% (77) | 2026-12-23 |
 | Apple | company | active | 25 | 14 | 100.0% (25) | 100.0% (25) | 2026-12-17 |
 | BMW Group | company | removed | 2 | 0 | 100.0% (2) | 100.0% (2) | 2026-10-25 |
-| Bundesanstalt für Finanzdienstleistungsaufsicht | public agency | active | 184 | 93 | 100.0% (184) | 100.0% (184) | 2026-12-22 |
+| Bundesanstalt für Finanzdienstleistungsaufsicht | public agency | active | 196 | 92 | 100.0% (196) | 100.0% (196) | 2026-12-23 |
 | Bundesvereinigung der Deutschen Arbeitgeberverbände | business association | active | 5 | 5 | 100.0% (5) | 100.0% (5) | 2026-12-15 |
 | Continental | company | active | 8 | 3 | 100.0% (8) | 100.0% (8) | 2026-12-17 |
-| Deutsche Bundesbank | central bank | active | 148 | 58 | 100.0% (148) | 24.3% (36) | 2026-12-18 |
-| Deutsche Telekom | company | active | 45 | 24 | 100.0% (45) | 2.2% (1) | 2026-12-21 |
-| Deutscher Gewerkschaftsbund | trade union | active | 79 | 34 | 100.0% (79) | 100.0% (79) | 2026-12-21 |
-| Europäische Zentralbank | central bank | active | 56 | 30 | 100.0% (56) | 91.1% (51) | 2026-12-21 |
-| Gesamtverband der Deutschen Versicherungswirtschaft | business association | active | 44 | 23 | 100.0% (44) | 100.0% (44) | 2026-12-17 |
-| Handelsverband Deutschland | business association | active | 41 | 20 | 100.0% (41) | 100.0% (41) | 2026-12-21 |
-| Henkel | company | active | 15 | 6 | 100.0% (15) | 100.0% (15) | 2026-12-16 |
-| ifo Institut | research institute | active | 52 | 26 | 100.0% (52) | 100.0% (52) | 2026-12-21 |
+| Deutsche Bundesbank | central bank | active | 153 | 57 | 100.0% (153) | 24.8% (38) | 2026-12-22 |
+| Deutsche Telekom | company | active | 47 | 26 | 100.0% (47) | 2.1% (1) | 2026-12-23 |
+| Deutscher Gewerkschaftsbund | trade union | active | 80 | 33 | 100.0% (80) | 100.0% (80) | 2026-12-22 |
+| Europäische Zentralbank | central bank | active | 57 | 28 | 100.0% (57) | 91.2% (52) | 2026-12-24 |
+| Gesamtverband der Deutschen Versicherungswirtschaft | business association | active | 45 | 21 | 100.0% (45) | 100.0% (45) | 2026-12-22 |
+| Handelsverband Deutschland | business association | active | 41 | 19 | 100.0% (41) | 100.0% (41) | 2026-12-21 |
+| Henkel | company | active | 15 | 5 | 100.0% (15) | 100.0% (15) | 2026-12-16 |
+| ifo Institut | research institute | active | 54 | 26 | 100.0% (54) | 100.0% (54) | 2026-12-23 |
 | Institut der deutschen Wirtschaft | research institute | removed | 0 | 0 | 0.0% (0) | 0.0% (0) | none |
-| Institut für Arbeitsmarkt- und Berufsforschung | research institute | active | 34 | 20 | 100.0% (34) | 100.0% (34) | 2026-12-18 |
-| Lufthansa Group | company | active | 25 | 12 | 100.0% (25) | 100.0% (25) | 2026-12-18 |
-| Nvidia | company | active | 78 | 35 | 100.0% (78) | 71.8% (56) | 2026-12-14 |
+| Institut für Arbeitsmarkt- und Berufsforschung | research institute | active | 34 | 19 | 100.0% (34) | 100.0% (34) | 2026-12-18 |
+| Lufthansa Group | company | active | 25 | 10 | 100.0% (25) | 100.0% (25) | 2026-12-18 |
+| Nvidia | company | active | 78 | 33 | 100.0% (78) | 71.8% (56) | 2026-12-14 |
 | RWI - Leibniz-Institut für Wirtschaftsforschung | research institute | active | 1 | 0 | 100.0% (1) | 100.0% (1) | 2026-11-09 |
 | Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung | research institute | active | 10 | 1 | 100.0% (10) | 60.0% (6) | 2026-12-03 |
-| Statistisches Bundesamt | statistical office | active | 39 | 39 | 100.0% (39) | 0.0% (0) | 2026-12-22 |
-| thyssenkrupp | company | active | 6 | 3 | 100.0% (6) | 0.0% (0) | 2026-12-08 |
-| Volkswagen Group | company | active | 17 | 10 | 100.0% (17) | 100.0% (17) | 2026-12-17 |
-| Wuppertal Institut für Klima, Umwelt, Energie | research institute | active | 46 | 21 | 100.0% (46) | 100.0% (46) | 2026-12-16 |
+| Statistisches Bundesamt | statistical office | active | 42 | 42 | 100.0% (42) | 0.0% (0) | 2026-12-23 |
+| thyssenkrupp | company | active | 6 | 1 | 100.0% (6) | 0.0% (0) | 2026-12-08 |
+| Volkswagen Group | company | active | 17 | 9 | 100.0% (17) | 100.0% (17) | 2026-12-17 |
+| Wuppertal Institut für Klima, Umwelt, Energie | research institute | active | 46 | 18 | 100.0% (46) | 100.0% (46) | 2026-12-16 |
 
 </details>
 
 **Annotations**
 
-- **Annotated items:** 7,901 of 30,908 (25.6%)
-- **Text seen by the model:** title_teaser 20,486, title_only 6,738, lead_text 3,684
+- **Annotated items:** 8,301 of 32,238 (25.7%)
+- **Text seen by the model:** title_teaser 21,348, title_only 7,024, lead_text 3,866
 
-**Main topics of economic items, last 30 days** (4,021 items)
+**Main topics of economic items, last 30 days** (3,739 items)
 
 | Topic | Items | Share |
 |---|---|---|
-| Corporate strategy and results | 561 | 14.0% |
-| Labour market and wages | 413 | 10.3% |
-| Digital economy and technology | 409 | 10.2% |
-| Financial markets | 302 | 7.5% |
-| Industry and manufacturing | 286 | 7.1% |
-| Consumption and retail | 254 | 6.3% |
-| Regulation and competition | 236 | 5.9% |
-| Banking and insurance | 230 | 5.7% |
-| Public finances and taxes | 227 | 5.6% |
-| Energy | 222 | 5.5% |
+| Corporate strategy and results | 477 | 12.8% |
+| Digital economy and technology | 394 | 10.5% |
+| Labour market and wages | 356 | 9.5% |
+| Industry and manufacturing | 287 | 7.7% |
+| Financial markets | 272 | 7.3% |
+| Consumption and retail | 244 | 6.5% |
+| Banking and insurance | 215 | 5.8% |
+| Energy | 215 | 5.8% |
+| Public finances and taxes | 206 | 5.5% |
+| Regulation and competition | 206 | 5.5% |
 
 **Fields** (Filled: records with a value that is not null and not empty)
 
@@ -546,32 +546,32 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,093) | 238 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,093) | 19 |
-| `dataset` | Name of the dataset. | 100.0% (1,093) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,093) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,093) | 993 |
-| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (1,093) | 5 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,093) | 204 |
-| `license` | License or terms of the source. | 100.0% (1,093) | 5 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,093) | 2 |
-| `series_id` | Id of the series in the catalog. | 100.0% (1,093) | 238 |
-| `concept` | What the series measures, independent of the country. | 100.0% (1,093) | 156 |
-| `topic` | Topic group of the series. | 100.0% (1,093) | 18 |
-| `geo` | Country or area of the series. | 100.0% (1,093) | 10 |
-| `frequency` | Frequency of the periods. | 100.0% (1,093) | 5 |
-| `unit` | Unit of the values. | 100.0% (1,093) | 39 |
-| `provider` | Organization and interface the series is read from. | 100.0% (1,093) | 5 |
-| `provider_flow` | Dataset or dataflow of the provider. | 100.0% (1,093) | 43 |
-| `provider_key` | Key of the series at the provider. | 100.0% (1,093) | 238 |
-| `provider_title` | Title of the series as given by the provider, if the response contains one. | 42.6% (466) | 74 |
-| `original_source` | Original compiler of the data if the provider redistributes it, e.g. 'Statistisches Bundesamt' for a Bundesbank series. | 4.8% (53) | 7 |
-| `values` | Values by period (YYYY-MM-DD, YYYY-Www, YYYY-MM, YYYY-Qn, YYYY-Sn or YYYY). Revision 0 holds all periods of the series; a later revision only the periods that were added or whose value changed. | 100.0% (1,093) | 16,565 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,123) | 238 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,123) | 20 |
+| `dataset` | Name of the dataset. | 100.0% (1,123) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,123) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,123) | 1,023 |
+| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (1,123) | 5 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,123) | 204 |
+| `license` | License or terms of the source. | 100.0% (1,123) | 5 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,123) | 2 |
+| `series_id` | Id of the series in the catalog. | 100.0% (1,123) | 238 |
+| `concept` | What the series measures, independent of the country. | 100.0% (1,123) | 156 |
+| `topic` | Topic group of the series. | 100.0% (1,123) | 18 |
+| `geo` | Country or area of the series. | 100.0% (1,123) | 10 |
+| `frequency` | Frequency of the periods. | 100.0% (1,123) | 5 |
+| `unit` | Unit of the values. | 100.0% (1,123) | 39 |
+| `provider` | Organization and interface the series is read from. | 100.0% (1,123) | 5 |
+| `provider_flow` | Dataset or dataflow of the provider. | 100.0% (1,123) | 43 |
+| `provider_key` | Key of the series at the provider. | 100.0% (1,123) | 238 |
+| `provider_title` | Title of the series as given by the provider, if the response contains one. | 42.8% (481) | 74 |
+| `original_source` | Original compiler of the data if the provider redistributes it, e.g. 'Statistisches Bundesamt' for a Bundesbank series. | 4.8% (54) | 7 |
+| `values` | Values by period (YYYY-MM-DD, YYYY-Www, YYYY-MM, YYYY-Qn, YYYY-Sn or YYYY). Revision 0 holds all periods of the series; a later revision only the periods that were added or whose value changed. | 100.0% (1,123) | 16,567 |
 | `removed_periods` | Periods whose value disappeared at the provider since the previous revision. | 0.0% (0) | 0 |
-| `first_period` | First period of the complete series after this revision. | 100.0% (1,093) | 68 |
-| `last_period` | Last period of the complete series after this revision. | 100.0% (1,093) | 68 |
-| `observations` | Number of periods of the complete series after this revision. | 100.0% (1,093) | 348 |
-| `source_updated` | Last update of the dataset at the provider (UTC), if the provider states it. | 43.9% (480) | 51 |
+| `first_period` | First period of the complete series after this revision. | 100.0% (1,123) | 68 |
+| `last_period` | Last period of the complete series after this revision. | 100.0% (1,123) | 69 |
+| `observations` | Number of periods of the complete series after this revision. | 100.0% (1,123) | 360 |
+| `source_updated` | Last update of the dataset at the provider (UTC), if the provider states it. | 42.8% (481) | 52 |
 
 </details>
 
@@ -610,36 +610,36 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (29,677) | 29,653 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (29,677) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (29,677) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (29,677) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (29,677) | 2,169 |
-| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (29,677) | 51 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (29,677) | 29,653 |
-| `license` | License or terms of the source. | 100.0% (29,677) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (29,677) | 1 |
-| `outlet_id` | Id of the outlet. | 100.0% (29,677) | 51 |
-| `outlet_type` | Type of the outlet. | 100.0% (29,677) | 11 |
-| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (29,677) | 34 |
-| `home_state` | State of a regional outlet; null for national outlets. | 19.6% (5,804) | 10 |
-| `outlet_sector` | Sector of a trade press outlet; null for general outlets. | 15.9% (4,729) | 14 |
-| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (29,677) | 2 |
-| `url` | URL of the article. | 100.0% (29,677) | 29,653 |
-| `canonical_url` | Canonical URL declared by the article page. | 9.8% (2,916) | 2,910 |
-| `title` | Title of the article. | 100.0% (29,677) | 27,295 |
-| `published_at` | Publication time (UTC). | 100.0% (29,671) | 25,072 |
-| `updated_at` | Last modification time from the article page (UTC). | 8.1% (2,404) | 2,257 |
-| `section` | Section of the outlet, from the page or the feed. | 52.1% (15,461) | 1,147 |
-| `feed_categories` | Categories of the item in the feed. | 50.7% (15,037) | 4,993 |
-| `keywords` | Keywords from the article page or the news sitemap. | 18.4% (5,465) | 8,589 |
-| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or OpinionNewsArticle. | 8.3% (2,461) | 5 |
-| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP). Null without page data. | 8.3% (2,461) | 2 |
-| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 8.3% (2,461) | 8 |
-| `word_count` | Word count from the article page. Null if not given. | 1.0% (295) | 266 |
-| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 5.8% (1,715) | 2 |
-| `has_video` | True if the article page embeds a video. Null without page data. | 10.2% (3,041) | 2 |
-| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (29,677) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (30,975) | 30,950 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (30,975) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (30,975) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (30,975) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (30,975) | 2,299 |
+| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (30,975) | 51 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (30,975) | 30,950 |
+| `license` | License or terms of the source. | 100.0% (30,975) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (30,975) | 1 |
+| `outlet_id` | Id of the outlet. | 100.0% (30,975) | 51 |
+| `outlet_type` | Type of the outlet. | 100.0% (30,975) | 11 |
+| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (30,975) | 34 |
+| `home_state` | State of a regional outlet; null for national outlets. | 19.5% (6,034) | 10 |
+| `outlet_sector` | Sector of a trade press outlet; null for general outlets. | 16.0% (4,952) | 14 |
+| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (30,975) | 2 |
+| `url` | URL of the article. | 100.0% (30,975) | 30,950 |
+| `canonical_url` | Canonical URL declared by the article page. | 10.0% (3,088) | 3,082 |
+| `title` | Title of the article. | 100.0% (30,975) | 28,436 |
+| `published_at` | Publication time (UTC). | 100.0% (30,969) | 26,179 |
+| `updated_at` | Last modification time from the article page (UTC). | 8.2% (2,543) | 2,388 |
+| `section` | Section of the outlet, from the page or the feed. | 52.1% (16,138) | 1,183 |
+| `feed_categories` | Categories of the item in the feed. | 50.7% (15,689) | 5,152 |
+| `keywords` | Keywords from the article page or the news sitemap. | 18.6% (5,750) | 8,858 |
+| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or OpinionNewsArticle. | 8.4% (2,608) | 5 |
+| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP). Null without page data. | 8.4% (2,608) | 2 |
+| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 8.4% (2,608) | 8 |
+| `word_count` | Word count from the article page. Null if not given. | 1.0% (315) | 283 |
+| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 5.9% (1,818) | 2 |
+| `has_video` | True if the article page embeds a video. Null without page data. | 10.4% (3,214) | 2 |
+| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (30,975) | 3 |
 
 </details>
 
@@ -648,25 +648,25 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,231) | 1,225 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,231) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (1,231) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,231) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,231) | 883 |
-| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (1,231) | 24 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,231) | 1,225 |
-| `license` | License or terms of the source. | 100.0% (1,231) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,231) | 1 |
-| `press_source_id` | Id of the press source. | 100.0% (1,231) | 24 |
-| `actor_type` | Type of the issuing actor. | 100.0% (1,231) | 7 |
-| `company_id` | Registry id of an issuing company; null for other actors. | 40.0% (492) | 11 |
-| `jurisdiction` | Level of the issuer: DE, a state (ISO 3166-2), EU or INT. | 100.0% (1,231) | 3 |
-| `url` | URL of the press release. | 100.0% (1,231) | 1,225 |
-| `canonical_url` | Canonical URL declared by the page. | 92.8% (1,142) | 1,135 |
-| `title` | Title of the press release. | 100.0% (1,231) | 1,180 |
-| `published_at` | Publication time (UTC). | 98.7% (1,215) | 947 |
-| `feed_categories` | Categories of the item in the feed. | 46.1% (567) | 200 |
-| `content_basis` | Text available for the annotation. | 100.0% (1,231) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,263) | 1,257 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,263) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (1,263) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,263) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,263) | 909 |
+| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (1,263) | 24 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,263) | 1,257 |
+| `license` | License or terms of the source. | 100.0% (1,263) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,263) | 1 |
+| `press_source_id` | Id of the press source. | 100.0% (1,263) | 24 |
+| `actor_type` | Type of the issuing actor. | 100.0% (1,263) | 7 |
+| `company_id` | Registry id of an issuing company; null for other actors. | 39.5% (499) | 11 |
+| `jurisdiction` | Level of the issuer: DE, a state (ISO 3166-2), EU or INT. | 100.0% (1,263) | 3 |
+| `url` | URL of the press release. | 100.0% (1,263) | 1,257 |
+| `canonical_url` | Canonical URL declared by the page. | 92.7% (1,171) | 1,164 |
+| `title` | Title of the press release. | 100.0% (1,263) | 1,211 |
+| `published_at` | Publication time (UTC). | 98.7% (1,247) | 972 |
+| `feed_categories` | Categories of the item in the feed. | 45.4% (573) | 200 |
+| `content_basis` | Text available for the annotation. | 100.0% (1,263) | 3 |
 
 </details>
 
@@ -675,47 +675,47 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (7,893) | 7,893 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (7,893) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (7,893) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (7,893) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (7,893) | 747 |
-| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (7,893) | 75 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (7,893) | 7,883 |
-| `license` | License or terms of the source. | 100.0% (7,893) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (7,893) | 1 |
-| `item_dataset` | Dataset of the annotated item. | 100.0% (7,893) | 2 |
-| `item_id` | record_id of the annotated item. | 100.0% (7,893) | 7,883 |
-| `model` | Gemini model that produced the labels. | 100.0% (7,893) | 2 |
-| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (7,893) | 7 |
-| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (7,893) | 3 |
-| `is_economic` | Whether the item is about the economy. | 100.0% (7,893) | 2 |
-| `topic` | Main economic topic. | 100.0% (7,893) | 20 |
-| `topics_secondary` | Further economic topics. | 60.9% (4,808) | 20 |
-| `issue_detail` | Specific issue in a few words. | 92.6% (7,310) | 6,787 |
-| `article_type` | Form of the item. | 100.0% (7,893) | 8 |
-| `sectors` | Sectors the item is mainly about. | 81.3% (6,417) | 26 |
-| `mentioned_companies` | Registry ids of the named companies that are in the company registry. | 27.0% (2,131) | 102 |
-| `company_roles` | Role of each resolved company, by registry id. | 27.0% (2,131) | 102 |
-| `company_tone` | Tone toward each resolved company, by registry id. | 27.0% (2,131) | 102 |
-| `other_companies` | Names of further companies that are not in the registry, as returned by the model. | 29.7% (2,346) | 2,111 |
-| `institutions` | Institutions that act, decide or comment. | 34.6% (2,728) | 24 |
-| `countries` | Countries the item is mainly about (ISO 3166-1 alpha-2). | 76.7% (6,050) | 101 |
-| `states_concerned` | German states the item is mainly about. | 20.1% (1,584) | 16 |
-| `event_types` | Types of economic events reported. | 68.6% (5,416) | 31 |
-| `event_status` | Stage of the main event. | 100.0% (7,893) | 4 |
-| `indicators` | Reported indicators with their reported direction. | 22.9% (1,810) | 22 |
-| `commodities` | Discussed commodities with the reported direction of their price. | 7.3% (574) | 20 |
-| `shortages` | Reported shortages. | 3.2% (251) | 11 |
-| `overall_tone` | Overall tone of the item. | 100.0% (7,893) | 4 |
-| `economic_outlook` | Expected development as stated in the item. | 100.0% (7,893) | 5 |
-| `mentions_uncertainty` | Whether the item refers to economic or economic policy uncertainty. | 100.0% (7,893) | 2 |
-| `mentions_recession` | Whether the item refers to a recession. | 100.0% (7,893) | 2 |
-| `policy_level` | Main level of economic policy addressed. | 100.0% (7,893) | 6 |
-| `government_involved` | Whether a government or its members act or are addressed. | 100.0% (7,893) | 2 |
-| `frame` | Dominant news frame (Semetko and Valkenburg). | 100.0% (7,893) | 6 |
-| `upcoming_events` | Future events with event_type and date (YYYY-MM-DD). | 5.0% (397) | 245 |
-| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (7,893) | 13 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (8,293) | 8,293 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (8,293) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (8,293) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (8,293) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (8,293) | 787 |
+| `source_id` | Id of the source (API, file, outlet or press source). | 100.0% (8,293) | 75 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (8,293) | 8,283 |
+| `license` | License or terms of the source. | 100.0% (8,293) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (8,293) | 1 |
+| `item_dataset` | Dataset of the annotated item. | 100.0% (8,293) | 2 |
+| `item_id` | record_id of the annotated item. | 100.0% (8,293) | 8,283 |
+| `model` | Gemini model that produced the labels. | 100.0% (8,293) | 2 |
+| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (8,293) | 7 |
+| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (8,293) | 3 |
+| `is_economic` | Whether the item is about the economy. | 100.0% (8,293) | 2 |
+| `topic` | Main economic topic. | 100.0% (8,293) | 20 |
+| `topics_secondary` | Further economic topics. | 60.8% (5,038) | 20 |
+| `issue_detail` | Specific issue in a few words. | 92.6% (7,682) | 7,133 |
+| `article_type` | Form of the item. | 100.0% (8,293) | 8 |
+| `sectors` | Sectors the item is mainly about. | 81.2% (6,736) | 26 |
+| `mentioned_companies` | Registry ids of the named companies that are in the company registry. | 26.4% (2,191) | 102 |
+| `company_roles` | Role of each resolved company, by registry id. | 26.4% (2,191) | 102 |
+| `company_tone` | Tone toward each resolved company, by registry id. | 26.4% (2,191) | 102 |
+| `other_companies` | Names of further companies that are not in the registry, as returned by the model. | 29.7% (2,460) | 2,206 |
+| `institutions` | Institutions that act, decide or comment. | 34.6% (2,870) | 24 |
+| `countries` | Countries the item is mainly about (ISO 3166-1 alpha-2). | 76.9% (6,376) | 103 |
+| `states_concerned` | German states the item is mainly about. | 20.1% (1,669) | 16 |
+| `event_types` | Types of economic events reported. | 68.2% (5,657) | 31 |
+| `event_status` | Stage of the main event. | 100.0% (8,293) | 4 |
+| `indicators` | Reported indicators with their reported direction. | 22.9% (1,901) | 22 |
+| `commodities` | Discussed commodities with the reported direction of their price. | 7.3% (608) | 21 |
+| `shortages` | Reported shortages. | 3.1% (261) | 11 |
+| `overall_tone` | Overall tone of the item. | 100.0% (8,293) | 4 |
+| `economic_outlook` | Expected development as stated in the item. | 100.0% (8,293) | 5 |
+| `mentions_uncertainty` | Whether the item refers to economic or economic policy uncertainty. | 100.0% (8,293) | 2 |
+| `mentions_recession` | Whether the item refers to a recession. | 100.0% (8,293) | 2 |
+| `policy_level` | Main level of economic policy addressed. | 100.0% (8,293) | 6 |
+| `government_involved` | Whether a government or its members act or are addressed. | 100.0% (8,293) | 2 |
+| `frame` | Dominant news frame (Semetko and Valkenburg). | 100.0% (8,293) | 6 |
+| `upcoming_events` | Future events with event_type and date (YYYY-MM-DD). | 5.1% (421) | 260 |
+| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (8,293) | 13 |
 
 </details>
 
