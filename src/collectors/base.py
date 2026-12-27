@@ -162,6 +162,16 @@ class RunContext:
         else:
             self.budget_end = self.now() + timedelta(minutes=minutes)
 
+    def extend_deadline(self, seconds: float) -> None:
+        """Moves the run deadline, so that waiting for the Message Batches API takes no time from the collectors.
+
+        Args:
+            seconds: Seconds spent waiting.
+        """
+        self.deadline += timedelta(seconds=seconds)
+        if self.budget_end is not None:
+            self.budget_end += timedelta(seconds=seconds)
+
     def past_deadline(self) -> bool:
         """Tells whether the run deadline or the time budget of the running collector has passed.
 
