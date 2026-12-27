@@ -1,7 +1,7 @@
 # German Economics Dataset
 [![CI](https://github.com/kleinnconrad/dataset.economics.germany/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kleinnconrad/dataset.economics.germany/actions/workflows/ci.yml)
 
-A dataset of the German economy for economic analysis and prediction. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays) for at most 30 minutes. It collects statistical series (GDP, prices and inflation, interest rates, commodity prices, electricity, labour market, production, surveys including shortages), the public attention to large companies, and the economic news of German outlets and the press releases of economic institutions and companies. It labels the news and press releases with Google Gemini (`gemini-3.5-flash-lite`) and stores everything as partitioned JSON files in this repository. Statistical series are stored as vintages, so that every past state of a revised series can be reconstructed.
+A dataset of the German economy for economic analysis and prediction. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays). It collects statistical series (GDP, prices and inflation, interest rates, commodity prices, electricity, labour market, production, surveys including shortages), the public attention to large companies, and the economic news of German outlets and the press releases of economic institutions and companies. It labels the news and press releases with Claude (`claude-sonnet-5-6`) and stores everything as partitioned JSON files in this repository. Statistical series are stored as vintages, so that every past state of a revised series can be reconstructed.
 
 The repository [kleinnconrad/dataset.monitoring](https://github.com/kleinnconrad/dataset.monitoring) monitors this dataset together with the other dataset repositories. Its [site](https://kleinnconrad.github.io/dataset.monitoring/), rebuilt once a week, shows whether each pipeline is healthy and up to date, lists the tables with their columns, and runs SQL queries in the browser on the records of the last 14 days; the tables of this dataset are in the schema `economics`.
 
@@ -114,7 +114,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `series_catalog` | 238 | 238 | 1 | 2026-10-25 to 2026-10-25 | An entry of the series catalog, recorded when it appears or changes. |
 | `news_items` | 30,975 | 30,950 | 19 | 2026-10-25 to 2026-12-25 | Metadata of one news article. The text is not stored. |
 | `press_releases` | 1,263 | 1,257 | 19 | 2026-10-25 to 2026-12-25 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 8,293 | 8,293 | 19 | 2026-10-25 to 2026-12-25 | Gemini labels of one news article or press release. |
+| `text_annotations` | 8,293 | 8,293 | 19 | 2026-10-25 to 2026-12-25 | Labels of one news article or press release, assigned by a language model. |
 | `companies` | 110 | 110 | 1 | 2026-10-25 to 2026-10-25 | An entry of the company registry, recorded when it appears or changes. |
 | `wikipedia_pageviews` | 990 | 990 | 9 | 2026-10-25 to 2026-12-22 | Daily views of the German Wikipedia article of a registered company. |
 
@@ -686,7 +686,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (8,293) | 1 |
 | `item_dataset` | Dataset of the annotated item. | 100.0% (8,293) | 2 |
 | `item_id` | record_id of the annotated item. | 100.0% (8,293) | 8,283 |
-| `model` | Gemini model that produced the labels. | 100.0% (8,293) | 2 |
+| `model` | Language model that produced the labels. | 100.0% (8,293) | 2 |
 | `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (8,293) | 7 |
 | `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (8,293) | 3 |
 | `is_economic` | Whether the item is about the economy. | 100.0% (8,293) | 2 |
@@ -780,13 +780,13 @@ The table lists the variables that carry content and the dataset (table) that st
 | `wikipedia_pageviews` | Daily views of the German Wikipedia articles of the registered companies, since July 2015 | Wikimedia | day series |
 | `news_items` | Metadata of economic news articles of German outlets, business media, financial portals and trade publications | RSS feeds, news sitemaps, article pages | event |
 | `press_releases` | Metadata of press releases of central banks, financial supervision, research institutes, associations, unions and companies | RSS feeds | event |
-| `text_annotations` | Gemini labels of up to 400 news articles and press releases per run (press releases first): topic, sectors, companies with role and tone, institutions, countries, events, reported indicators and commodity prices with their direction, shortages, tone, economic outlook, uncertainty and recession mentions, frame | Gemini | event |
+| `text_annotations` | Claude labels of up to 400 news articles and press releases per run (press releases first): topic, sectors, companies with role and tone, institutions, countries, events, reported indicators and commodity prices with their direction, shortages, tone, economic outlook, uncertainty and recession mentions, frame | Claude | event |
 
 **Fields of every record:** `record_id`, `revision`, `dataset`, `schema_version`, `observed_at`, `source_id`, `source_url`, `license`, `backfilled`. All other fields are defined with descriptions in [src/schema.py](src/schema.py); the variables, the sector classification and the prediction targets they serve are described in [project_architecture.md](project_architecture.md).
 
 **Point-in-time correctness.** `observed_at` is the time at which the pipeline observed the item. Filtering `observed_at <= t` gives the state of knowledge at time t, so that models can be tested on past data without information from the future. Records of items that are older than the start of collection (e.g. the history of a series at its first observation) have `backfilled: true`.
 
-**No full texts.** News articles and press releases are stored as titles, URLs, metadata and derived variables. The lead text that Gemini reads is not stored.
+**No full texts.** News articles and press releases are stored as titles, URLs, metadata and derived variables. The lead text that Claude reads is not stored.
 
 **Annotated sample.** Every new economic item of a run is stored in `news_items` or `press_releases`. Up to 400 of them are annotated: all press releases, then news items in turns across the outlets, newest first. The other items are stored from the feed data without labels, so that the item counts per outlet stay complete and the annotated sample can be weighted against them.
 
@@ -832,7 +832,7 @@ Series ids have the form `<concept>.<geo>`, e.g. `hicp_inflation_yoy.DE` or `hic
 
 Both are labelled in `text_annotations`; the field `item_dataset` tells which of the two an annotation belongs to. Do not pool the two in an analysis without this distinction, e.g. when counting how often a company is mentioned or with which tone.
 
-**Companies in the annotations.** Gemini names the companies of a text; the pipeline resolves the names against [config/companies.toml](config/companies.toml) (name and aliases, with or without legal form). Resolved companies are stored by id in `mentioned_companies` with their role and tone; other company names are stored as written in `other_companies`. The monthly source review lists frequent names that are not in the registry.
+**Companies in the annotations.** Claude names the companies of a text; the pipeline resolves the names against [config/companies.toml](config/companies.toml) (name and aliases, with or without legal form). Resolved companies are stored by id in `mentioned_companies` with their role and tone; other company names are stored as written in `other_companies`. The monthly source review lists frequent names that are not in the registry.
 
 ## Correlation with Other Datasets
 
@@ -979,7 +979,7 @@ erDiagram
     text_annotations {
         string item_dataset "news_items or press_releases"
         string item_id FK "record_id of the item"
-        string model "Gemini model"
+        string model "Language model"
         string extraction_hash "hash of prompt, schema and settings"
         string content_basis "text the model saw"
         bool is_economic "item is about the economy"
@@ -1023,7 +1023,7 @@ erDiagram
 ## Example Records
 
 One record per dataset, taken from test runs of the pipeline on 2026-10-25. The examples are linked:
-- **News and annotation:** the Börsen-Zeitung article (`news_items`) has its Gemini labels in `text_annotations` (`item_id`).
+- **News and annotation:** the Börsen-Zeitung article (`news_items`) has its labels in `text_annotations` (`item_id`).
 - **Company:** the labels name company `commerzbank`. It appears in `companies` and in `wikipedia_pageviews` (`company_id`).
 - **Series:** the series `hicp_inflation_yoy.DE` appears in `series_catalog` and in `economic_series` (`series_id`).
 
@@ -1231,7 +1231,7 @@ The values are unchanged from the data files, where each record is one line; her
 </details>
 
 <details>
-<summary><code>text_annotations</code>: the Gemini labels of the Börsen-Zeitung article</summary>
+<summary><code>text_annotations</code>: the labels of the Börsen-Zeitung article</summary>
 
 ```json
 {
@@ -1316,7 +1316,7 @@ sequenceDiagram
     participant Action as GitHub Actions
     participant Run as main.py / pipeline.py
     participant Web as Feeds and pages
-    participant Gemini as Gemini API
+    participant Claude as Claude API
     participant Stats as Eurostat / ECB / Bundesbank
     participant Files as Pink Sheet / SMARD
     participant Wiki as Wikimedia / Wikidata
@@ -1327,8 +1327,8 @@ sequenceDiagram
     Run->>Web: Feeds and news sitemaps of all due sources
     loop Up to 400 new items (press releases first), in turns across the sources
         Run->>Web: Article page (metadata, lead text), where permitted
-        Run->>Gemini: Batches of 10 items, up to 4 at the same time
-        Gemini-->>Run: Labels per item, company names resolved against the registry
+        Run->>Claude: One message batch with 10 items per request
+        Claude-->>Run: Labels per item, company names resolved against the registry
         Run->>Store: Items and annotations (every 100 items)
     end
     Run->>Store: Further new items without labels
@@ -1341,7 +1341,7 @@ sequenceDiagram
 
 The feeds run right after the registries, because news items leave the feeds after a few days; the statistical series can also be fetched by a later run, because their providers keep the history. `commodities` and `wikipedia_pageviews` run once a week, six days or more after their last complete run.
 
-**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 30 minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels. The statistical collectors also have a time budget of about twice their usual duration (`ecb` 5 minutes, `bundesbank` 2, `eurostat` 6, `electricity` 2; none in `backfill` runs), so that a slow provider does not take the time of the collectors after it. A collector that reaches its budget stops in the same way; the next run starts with the series that were left over.
+**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 130 minutes. The time spent waiting for the message batch of the annotation (at most 60 minutes, and 10 to cancel it) is added to the deadline, and the labels of prepared items may be requested for 10 more minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels. The statistical collectors also have a time budget of about twice their usual duration (`ecb` 5 minutes, `bundesbank` 2, `eurostat` 6, `electricity` 2; none in `backfill` runs), so that a slow provider does not take the time of the collectors after it. A collector that reaches its budget stops in the same way; the next run starts with the series that were left over.
 
 Each collector runs in isolation: a failure is logged in `data/state/collectors.json` and the run log, the other collectors continue, and the data already written is kept. The run then ends with exit code 1, so that the workflow fails visibly.
 
@@ -1367,8 +1367,8 @@ news = duckdb.sql("select * from read_json('data/news_items/**/*.json', hive_par
 
 | Workflow | Schedule | Purpose |
 |---|---|---|
-| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 30 minutes), updates the overview and commits `data/` and `README.md` |
-| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, new and revised series, annotated items, Gemini tokens and estimated cost) as a commit comment that mentions the repository owner |
+| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 130 minutes), updates the overview and commits `data/` and `README.md` |
+| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, new and revised series, annotated items, Claude tokens and estimated cost) as a commit comment that mentions the repository owner |
 | `source_review.yml` | First day of every month, 07:17 Europe/Berlin | Checks the sources and proposes changes of `config/sources.toml` as a pull request; reports unregistered companies and stale series |
 | `ci.yml` | Pull requests, pushes to `main` | Lint, tests and commit message checks |
 
@@ -1377,17 +1377,17 @@ news = duckdb.sql("select * from read_json('data/news_items/**/*.json', hive_par
 **Source review.** `source_review.yml` (code in [src/source_review.py](src/source_review.py)) proposes changes of `config/sources.toml` as a pull request from the branch `source-review`; they take effect when the pull request is merged. The description lists every change with its reason.
 - **Removals:** sources that are `blocked` or `tdm_reserved`, that are `broken` and still fail, that have no working feed left, whose robots.txt requires a crawl delay above 120 seconds, or that yielded no economic item in 90 days. A removed source keeps its entry with `removed` and `removed_reason`. To keep a source with low yield, set `keep = true` in its entry.
 - **Fixes:** feeds that return HTTP 404 or 410, are disallowed by robots.txt or whose newest item is older than 180 days are removed; feeds that moved permanently get their new URL. Page fetching is turned off where robots.txt states a TDM reservation in natural language or requires a crawl delay above 10 seconds.
-- **Additions:** Gemini with Google Search looks for the official press-release feeds of the federal economic institutions, of business associations, research institutes and trade unions, of the newsrooms of registered companies without a press source (the most frequently named first) and of trade publications for sectors without one. Each candidate is checked with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, and recent items. At most five sources are added per review, with `added` set to the review date.
+- **Additions:** Claude with web search looks for the official press-release feeds of the federal economic institutions, of business associations, research institutes and trade unions, of the newsrooms of registered companies without a press source (the most frequently named first) and of trade publications for sectors without one. Each candidate is checked with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, and recent items. At most five sources are added per review, with `added` set to the review date.
 - **Exclusions:** rejected candidates are added to the `[[excluded]]` entries with their attributes, so that the search does not propose them again. Blocked, TDM-reserved, duplicate and irrelevant candidates stay excluded until the entry is changed by hand; every review checks the others again.
 - **Registries:** the description lists company names of the annotations of the last 90 days that are not in `config/companies.toml`, and catalog series whose newest period is older than expected for their frequency. Add a company with its verified Wikidata id, or update a series in `config/series.toml` and record the change in the measurement log of [project_architecture.md](project_architecture.md#11-measurement-log).
 
-The review sends about four Gemini requests with Google Search per month, which cost a few cents. A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review starts `ci.yml` on its branch. The next review rebuilds the branch, so merge or close the pull request before the first day of the next month.
+The review sends about four Claude requests with web search per month, which cost an estimated 1 to 2 US dollars (up to eight web searches of 0.01 US dollars per request, and the tokens). A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review starts `ci.yml` on its branch. The next review rebuilds the branch, so merge or close the pull request before the first day of the next month.
 
 **Manual runs.** The workflows can be started by hand: open the **Actions** tab, select **German Economics Pipeline** (or **Source Review**, **CI**), click **Run workflow**, and choose the branch and the inputs. The modes of `pipeline.yml`:
 - `normal`: same as the scheduled run; commits the data.
 - `backfill`: imports the history of all collectors except the feeds, without the weekly intervals, and commits it (timeout 90 minutes).
 - `shadow`: runs on a copy of the state in a temporary folder and uploads the output as an artifact; nothing is committed.
-- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Gemini calls).
+- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Claude calls).
 
 The input `collectors` restricts a manual run to a comma-separated list of collectors, e.g. `feeds`; selected collectors run even if they are not due.
 
@@ -1395,11 +1395,12 @@ The input `collectors` restricts a manual run to a comma-separated list of colle
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | none | Gemini API key (required for the annotation of news and press releases and for the search of the source review) |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model for the annotation and the search of the source review; stored in every annotation record. A Gemini 3 or later model: the requests set a thinking level, which Gemini 2.5 models reject |
-| `MAX_GEMINI_CALLS_PER_RUN` | 50 | Gemini requests per run, including retries |
+| `ANTHROPIC_API_KEY` | none | Key of the Claude API (required for the annotation of news and press releases and for the search of the source review) |
+| `CLAUDE_MODEL` | `claude-sonnet-5-6` | Model for the annotation and the search of the source review; stored in every annotation record |
+| `MAX_CLAUDE_CALLS_PER_RUN` | 50 | Claude requests per run, including the answers of the message batch and retries |
 | `MAX_ANNOTATIONS_PER_RUN` | 400 | News articles and press releases annotated per run; further new items are stored without labels |
-| `GEMINI_CONCURRENCY` | 4 | Gemini requests sent at the same time; 1 for the free tier of the Gemini API |
+| `CLAUDE_BATCH_WAIT_MINUTES` | 60 | Minutes to wait for the answers of the Message Batches API; the open requests are then canceled and sent as normal requests |
+| `CLAUDE_CONCURRENCY` | 4 | Normal Claude requests sent at the same time |
 | `NEWS_LOOKBACK_HOURS` | 96 | Age limit of new feed and sitemap items |
 | `NEWS_FETCH_PAGES` | on | Fetch article pages for metadata and lead text |
 | `RUN_DEADLINE_MINUTES` | 25 | Minutes after the start after which the collectors start no new work (85 in `backfill` runs) |
@@ -1419,7 +1420,7 @@ uv run python src/generate_dataset_overview.py                       # README ov
 uv run python src/source_review.py --report review.md --no-search    # source review; changes config/sources.toml
 ```
 
-Secrets are read from a `.env` file in the repository root (`GEMINI_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_economics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `series_catalog`, `companies`, `feeds`, `ecb`, `bundesbank`, `eurostat`, `electricity`, `commodities` and `wikipedia_pageviews`.
+Secrets are read from a `.env` file in the repository root (`ANTHROPIC_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_economics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `series_catalog`, `companies`, `feeds`, `ecb`, `bundesbank`, `eurostat`, `electricity`, `commodities` and `wikipedia_pageviews`.
 
 ## Continuous Integration
 
@@ -1428,7 +1429,7 @@ The `CI` workflow runs on every pull request and on pushes to `main`:
 | Job | Checks |
 |---|---|
 | `Lint` | `uv.lock` matches `pyproject.toml`; `ruff check`; `actionlint` (including `shellcheck`) on the workflow files |
-| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Gemini client, and check that every module imports, that the configuration files are valid and that the README matches the schema. |
+| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Claude client, and check that every module imports, that the configuration files are valid and that the README matches the schema. |
 | `Conventional Commits` | Every commit of a pull request follows the Conventional Commits format (pull requests only) |
 | `CI passed` | Succeeds only if all jobs above succeeded or were skipped; use it as the required status check of `main` |
 
@@ -1442,7 +1443,7 @@ uv run pytest
 
 ## Setup
 
-1. Add the repository secret `GEMINI_API_KEY` under **Settings > Secrets and variables > Actions**.
+1. Add the repository secret `ANTHROPIC_API_KEY` under **Settings > Secrets and variables > Actions**.
 2. Under **Settings > Actions > General > Workflow permissions**, choose read and write permissions, so that the workflows can push, and allow GitHub Actions to create and approve pull requests, so that the source review can open its pull request.
 3. Start `pipeline.yml` once by hand in the mode `backfill`. It imports the history of all series (from 1949 for the national CPI, from 1960 for commodity prices, from 2015 for electricity data and pageviews) and takes about 10 minutes. Without the backfill, the first scheduled run imports the same history.
 
@@ -1460,4 +1461,4 @@ No license is granted for the code or the data of this repository. The data cont
 | Wikimedia Foundation, Pageviews API; Wikidata | `wikipedia_pageviews`, Wikidata ids of `companies` | CC0 1.0 |
 | News outlets and press-release issuers listed in `config/sources.toml` | `news_items`, `press_releases` | Rights of the publishers. Only titles, URLs, metadata and derived variables are stored; the texts are not stored. |
 
-The labels in `text_annotations` were produced with Google Gemini by this project.
+The labels in `text_annotations` were produced by this project with Claude, and until 2026-12-27 with Google Gemini.
