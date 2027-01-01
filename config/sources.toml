@@ -133,6 +133,7 @@ fetch_pages = false
 added = 2026-10-25
 
 # feeds: 72 h, 460 h; news sitemap: 52 h (205 of 1000 items economic)
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "welt"
 name = "Die Welt"
@@ -142,7 +143,7 @@ owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.welt.de/feeds/section/wirtschaft.rss", "https://www.welt.de/feeds/section/finanzen.rss"]
 news_sitemap = "https://www.welt.de/sitemaps/newssitemap/newssitemap.xml"
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-25
 
 # feeds: 151 h, 427 h; news sitemap: none; robots.txt states a TDM reservation (§ 44b UrhG) in natural language, therefore fetch_pages = false
@@ -291,6 +292,7 @@ fetch_pages = true
 added = 2026-10-25
 
 # feeds: 1649 h; news sitemap: none
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "bild"
 name = "Bild"
@@ -299,7 +301,7 @@ outlet_type = "tabloid"
 owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.bild.de/feed/geld.xml"]
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-25
 
 # feeds: 58 h (28 of 100 items economic); news sitemap: none; the economy section has no feed
@@ -615,6 +617,7 @@ fetch_pages = true
 added = 2026-10-25
 
 # feeds: 71 h; news sitemap: none
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "dwdl"
 name = "DWDL.de"
@@ -624,7 +627,7 @@ owner_group = "DWDL.de"
 sector = "Media and entertainment"
 paywall_model = "free"
 feeds = ["https://www.dwdl.de/rss/allethemen.xml"]
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-25
 
 # feeds: 27 h; news sitemap: none; robots.txt states a TDM reservation (§ 44b UrhG) in natural language, therefore fetch_pages = false
@@ -678,6 +681,32 @@ paywall_model = "mixed"
 feeds = ["https://www.wein-und-markt.de/?redid=81919&layout=rss&section=61"]
 fetch_pages = true
 added = 2026-12-02
+
+# source review 2027-01-01: 12 economic items in the last 7 days
+[[outlet]]
+id = "elektrotechnik"
+name = "elektrotechnik"
+homepage = "https://www.elektrotechnik.de"
+outlet_type = "trade_press"
+owner_group = "Vogel Communications Group"
+sector = "Electrical and electronics"
+paywall_model = "free"
+feeds = ["https://www.elektrotechnik.vogel.de/rss/news.xml", "https://www.elektrotechnik.vogel.de/atom/news.xml", "https://www.elektrotechnik.vogel.de/rss/news.xml"]
+fetch_pages = true
+added = 2027-01-01
+
+# source review 2027-01-01: 20 economic items in the last 7 days
+[[outlet]]
+id = "logistik_express"
+name = "LOGISTIK express"
+homepage = "http://www.logistik-express.com"
+outlet_type = "trade_press"
+owner_group = "LOGISTIK express"
+sector = "Transport and logistics"
+paywall_model = "free"
+feeds = ["https://www.logistik-express.com/feed/", "https://www.logistik-express.com/feed/"]
+fetch_pages = true
+added = 2027-01-01
 
 # =============================================================================
 # Press-release sources
@@ -972,6 +1001,42 @@ jurisdiction = "DE"
 feeds = ["https://arbeitgeber.de/feed/", "https://arbeitgeber.de/feed/"]
 fetch_pages = true
 added = 2026-12-02
+
+# source review 2027-01-01: 146 items in the last 60 days
+[[press_source]]
+id = "openai_press"
+name = "OpenAI"
+homepage = "https://openai.com/news/"
+actor_type = "company"
+company_id = "openai"
+jurisdiction = "INT"
+feeds = ["https://openai.com/news/rss.xml"]
+fetch_pages = true
+added = 2027-01-01
+
+# source review 2027-01-01: 10 items in the last 60 days
+[[press_source]]
+id = "meta_platforms_press"
+name = "Meta"
+homepage = "https://about.fb.com/news/"
+actor_type = "company"
+company_id = "meta_platforms"
+jurisdiction = "INT"
+feeds = ["https://about.fb.com/feed/"]
+fetch_pages = true
+added = 2027-01-01
+
+# source review 2027-01-01: 11 items in the last 60 days
+[[press_source]]
+id = "schaeffler_press"
+name = "Schaeffler"
+homepage = "https://www.schaeffler.com/en/media/"
+actor_type = "company"
+company_id = "schaeffler"
+jurisdiction = "DE"
+feeds = ["https://www.schaeffler.com/en/_global/rss/rss-feed-press.jsp", "https://www.schaeffler.com/en/_global/rss/rss-feed-publications.jsp"]
+fetch_pages = true
+added = 2027-01-01
 
 # Candidates that were checked and not admitted.
 
@@ -1731,3 +1796,55 @@ feeds = ["https://www.facility-manager.de/feed/"]
 status = "blocked"
 reason = "homepage blocked (HTTP 403)"
 checked = 2026-12-02
+
+[[excluded]]
+id = "airbus_press"
+name = "Airbus"
+homepage = "https://www.airbus.com/en/newsroom"
+kind = "press_source"
+actor_type = "company"
+company_id = "airbus"
+jurisdiction = "INT"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2027-01-01
+
+[[excluded]]
+id = "allianz_press"
+name = "Allianz"
+homepage = "https://www.allianz.com/en/mediacenter/news.html"
+kind = "press_source"
+actor_type = "company"
+company_id = "allianz"
+jurisdiction = "DE"
+status = "blocked"
+reason = "homepage blocked (HTTP 403)"
+checked = 2027-01-01
+
+[[excluded]]
+id = "elektro"
+name = "elektro.net"
+homepage = "https://www.elektro.net"
+kind = "outlet"
+outlet_type = "trade_press"
+owner_group = "Hüthig"
+sector = "Electrical and electronics"
+paywall_model = "mixed"
+feeds = ["https://www.elektro.net/rss/"]
+status = "inactive"
+reason = "no feed with recent items"
+checked = 2027-01-01
+
+[[excluded]]
+id = "etailment"
+name = "etailment"
+homepage = "https://etailment.de"
+kind = "outlet"
+outlet_type = "trade_press"
+owner_group = "dfv Mediengruppe"
+sector = "Retail"
+paywall_model = "free"
+feeds = ["https://etailment.de/news/feed"]
+status = "inactive"
+reason = "1 recent items, fewer than 5"
+checked = 2027-01-01
